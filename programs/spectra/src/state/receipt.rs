@@ -4,41 +4,22 @@ use anchor_lang::prelude::*;
 pub struct Receipt {
     pub fund: Pubkey,
     pub receipt_id: u64,
-    pub action_type: u8,       // 0=Rebalance, 1=EmergencyWithdraw, 2=YieldHarvest
+    pub action_type: u8,
     pub timestamp: i64,
-
-    // Signal that triggered
     pub signal_type: u8,
     pub signal_value_bps: i64,
     pub threshold_bps: i64,
-
-    // Allocation change
-    pub prev_allocations: [u16; 3],
-    pub new_allocations: [u16; 3],
-
-    // Amounts moved
-    pub amounts_moved: [u64; 3],
-
-    // Performance snapshot
+    pub prev_allocations: [u16; 5],
+    pub new_allocations: [u16; 5],
+    pub amounts_moved: [u64; 5],
     pub fund_nav: u64,
     pub share_price_bps: u64,
-
+    pub venues_touched: [u8; 5],  // which venues were involved
+    pub swap_rates: [u64; 2],     // SOL/USDC rate, JLP/USDC rate at time of action
     pub bump: u8,
 }
 
 impl Receipt {
-    pub const LEN: usize = 8
-        + 32  // fund
-        + 8   // receipt_id
-        + 1   // action_type
-        + 8   // timestamp
-        + 1   // signal_type
-        + 8   // signal_value_bps
-        + 8   // threshold_bps
-        + 6   // prev_allocations
-        + 6   // new_allocations
-        + 24  // amounts_moved
-        + 8   // fund_nav
-        + 8   // share_price_bps
-        + 1;  // bump
+    pub const LEN: usize = 8 + 32 + 8 + 1 + 8 + 1 + 8 + 8
+        + 10 + 10 + 40 + 8 + 8 + 5 + 16 + 1;
 }

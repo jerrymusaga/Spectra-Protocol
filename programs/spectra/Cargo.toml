@@ -1,20 +1,17 @@
 [package]
 name = "spectra"
 version = "0.1.0"
-description = "Spectra Protocol — Verifiable Strategy Vaults with Fork Marketplace"
+description = "Spectra Protocol"
 edition = "2021"
-
 [lib]
 crate-type = ["cdylib", "lib"]
 name = "spectra"
-
 [features]
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
 cpi = ["no-entrypoint"]
 default = []
-
 [dependencies]
 anchor-lang = { version = "0.31.1", features = ["event-cpi"] }
 anchor-spl = { version = "0.31.1", features = ["token", "associated_token"] }

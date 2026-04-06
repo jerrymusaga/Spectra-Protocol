@@ -4,7 +4,6 @@ target/
 
 # Anchor
 .anchor/
-app/
 dist/
 
 # Solana keypairs and wallet files
