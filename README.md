@@ -49,6 +49,61 @@ npm run dev
 | JLP APY | Jupiter |
 | SOL Lending APY | Kamino reserve |
 
+## Solflare Integration (Deep Wallet Experience)
+
+Spectra treats the wallet as a **core interface layer**, not just a connect button. Built for the Solflare integration track with deep wallet-first UX.
+
+### What We Built
+
+| Feature | Description |
+|---------|-------------|
+| **Custom Connect Modal** | Solflare featured as recommended wallet with branded UI, security notices, and connected-state actions |
+| **Transaction Simulation** | Every transaction is simulated before signing — users see estimated fees, compute units, warnings, and program logs before approval |
+| **Transaction Builder** | 5-step signing flow (Configure → Simulate → Sign → Confirmed → Error) for deposits, withdrawals, and strategy forks |
+| **Portfolio Analytics** | Real-time SOL + SPL token balances, USD values, allocation breakdown bar, auto-refresh every 30s |
+| **Transaction History** | On-chain tx classification (swap/defi/nft/transfer), SOL balance changes, program detection (Jupiter, Kamino, Bubblegum) |
+| **Solflare Deep Links** | `solflare://` in-app browser links for strategies, transactions, and accounts |
+| **Shareable URLs** | Pre-filled action params (`?action=deposit&amount=100`) — recipients land directly on deposit/fork flows |
+| **QR Codes** | Generated SVG QR codes for mobile scanning — opens strategy in Solflare's in-app browser |
+| **Wallet Command Center** | Dedicated `/wallet` page with portfolio, activity, and transact tabs |
+| **Wallet-First Onboarding** | Connect prompts on dashboard, inline tx builders on fund pages, deep link param parsing |
+
+### Deep Link Examples
+
+```
+# Open strategy in Solflare in-app browser
+https://solflare.com/ul/v1/browse/https%3A%2F%2Fspectra-protocol.xyz%2Ffund%2Falpha-sentinel?cluster=devnet
+
+# Shareable deposit link (pre-fills amount)
+https://spectra-protocol.xyz/fund/alpha-sentinel?action=deposit&amount=100&ref=share
+
+# Shareable fork link
+https://spectra-protocol.xyz/fund/alpha-sentinel?action=fork&ref=share
+
+# View transaction in Solflare
+https://solflare.com/tx/<signature>?cluster=devnet
+```
+
+### Architecture
+
+```
+frontend/src/
+├── providers/WalletProvider.tsx      # Solflare-first adapter setup
+├── hooks/
+│   ├── useWalletPortfolio.ts         # Real-time SOL + SPL balances
+│   ├── useTransactionHistory.ts      # On-chain tx fetch + classification
+│   └── useTransactionSimulator.ts    # Pre-sign simulation engine
+├── components/wallet/
+│   ├── WalletModal.tsx               # Custom connect modal
+│   ├── WalletPortfolio.tsx           # Portfolio analytics panel
+│   ├── TransactionHistory.tsx        # Classified tx feed
+│   ├── TransactionSimulator.tsx      # Simulation preview UI
+│   ├── TransactionBuilder.tsx        # Multi-step signing flow
+│   └── ShareStrategy.tsx             # Deep link + QR share modal
+├── lib/deep-links.ts                 # Solflare deep link generator
+└── app/wallet/page.tsx               # Wallet command center
+```
+
 ## Trust Model
 
 Agent wallet (dedicated keypair) is registered as `fund.agent_authority`. Spectra program controls deployment limits via `authorize_deployment` with guardrails: max per tx, max outstanding, cooldown period. Every action logged as immutable Receipt PDA + cNFT.
